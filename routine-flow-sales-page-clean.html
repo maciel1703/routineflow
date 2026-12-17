@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Routine Flow & Mindful Days — Calm, focused, productive days</title>
+<meta name="description" content="A 7-day guide with three gentle daily rituals: a morning that gives you direction, an afternoon that protects your energy, an evening that lets you rest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --soft:#f3faf5; --mint:#dff3e4; --line:#e2eee6;
+  --text:#1c2b23; --muted:#5d7066;
+  --green:#2b9160; --green2:#58bb86; --leaf:#a9dcb9;
+  --accent:#2b9160;
+  --shadow:0 10px 40px rgba(43,145,96,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Space Grotesk',system-ui,sans-serif;line-height:1.65;overflow-x:hidden}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.mono{font-family:'JetBrains Mono',monospace}
+a{color:inherit;text-decoration:none}
+section,header,footer{position:relative}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-weight:700;display:flex;gap:10px;align-items:center}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--green2);box-shadow:0 0 0 5px var(--mint);animation:pulse 2.4s infinite}
+nav ul{display:flex;gap:28px;list-style:none;font-size:14px;color:var(--muted)}
+nav ul a:hover{color:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;border-radius:999px;font-weight:700;border:0;cursor:pointer;font-family:inherit;font-size:16px;color:#fff;background:var(--green);transition:.3s;box-shadow:0 8px 24px rgba(43,145,96,.25)}
+.btn:hover{background:#237a51;transform:translateY(-2px);box-shadow:0 12px 30px rgba(43,145,96,.32)}
+.btn.ghost{background:#fff;color:var(--green);border:1px solid var(--leaf);box-shadow:none}
+.btn.ghost:hover{background:var(--soft);transform:translateY(-2px)}
+.btn.sm{padding:9px 20px;font-size:14px}
+@media(max-width:760px){nav ul{display:none}}
+
+/* hero */
+.hero{padding:150px 0 90px;background:radial-gradient(900px 500px at 85% 0%,var(--mint),transparent 70%),#fff}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.tag{display:inline-block;padding:6px 14px;border-radius:999px;font-size:12px;color:var(--green);background:var(--mint);margin-bottom:22px;letter-spacing:.06em}
+h1{font-size:clamp(38px,5.6vw,68px);line-height:1.05;letter-spacing:-.03em}
+.grad{color:var(--green);background:linear-gradient(100deg,var(--green),var(--green2));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.lead{margin:22px 0 32px;font-size:19px;color:var(--muted);max-width:520px}
+.lead b{color:var(--text)}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.hero small{display:block;margin-top:18px;color:var(--muted);font-size:13px}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}}
+
+.orbit{position:relative;aspect-ratio:1;max-width:420px;margin:0 auto;width:100%}
+.ring{position:absolute;inset:0;border-radius:50%;border:1px dashed var(--leaf);animation:spin 50s linear infinite}
+.ring.r2{inset:16%;animation-direction:reverse;animation-duration:35s}
+.core{position:absolute;inset:32%;border-radius:50%;display:grid;place-items:center;text-align:center;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);font-size:12px;color:var(--muted)}
+.core b{display:block;font-size:24px;color:var(--text)}
+.node{position:absolute;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);animation:float 5s ease-in-out infinite}
+.node span{position:absolute;top:82px;font-size:11px;color:var(--muted);white-space:nowrap}
+.n1{top:-2%;left:calc(50% - 38px)}
+.n2{bottom:12%;right:-2%;animation-delay:-1.6s}
+.n3{bottom:12%;left:-2%;animation-delay:-3.2s}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.stat{padding:26px;border-radius:20px;background:var(--soft);text-align:center}
+.stat b{font-size:40px;display:block;color:var(--green)}
+.stat span{font-size:13px;color:var(--muted)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* sections */
+.block{padding:100px 0}
+.block.alt{background:var(--soft)}
+.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:12px}
+h2{font-size:clamp(30px,4.2vw,48px);line-height:1.12;letter-spacing:-.02em;margin-bottom:16px}
+.sub{color:var(--muted);max-width:620px;font-size:18px}
+.center{text-align:center}.center .sub{margin:0 auto}
+.reveal{opacity:0;transform:translateY(24px);transition:.9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+.card{padding:30px;border-radius:24px;border:1px solid var(--line);background:#fff;transition:transform .3s,box-shadow .3s,border-color .3s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--leaf)}
+.card .ico{width:54px;height:54px;border-radius:16px;background:var(--mint);display:grid;place-items:center;font-size:26px;margin-bottom:16px}
+.card h3{font-size:21px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.card ul{margin-top:14px;list-style:none;font-size:14px;color:var(--muted)}
+.card li{padding:7px 0;border-top:1px solid var(--line)}
+.card li b{color:var(--green);font-family:'JetBrains Mono',monospace;font-size:12px;margin-right:8px}
+@media(max-width:900px){.grid3{grid-template-columns:1fr}}
+
+/* sim */
+.sim{margin-top:50px;border:1px solid var(--line);border-radius:28px;padding:36px;background:#fff;box-shadow:var(--shadow)}
+.clock{font-size:clamp(54px,9vw,92px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.phase{display:inline-block;padding:5px 14px;border-radius:999px;font-size:12px;margin-left:14px;vertical-align:middle;background:var(--soft);color:var(--accent);transition:.4s}
+.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:22px;align-items:center}
+.now{padding:24px;border-radius:20px;background:var(--soft)}
+.now small{color:var(--muted);font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.now h4{font-size:24px;margin:6px 0}
+.now p{color:var(--muted);font-size:15px}
+.next{margin-top:14px;font-size:13px;color:var(--accent)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:8px;border-radius:8px;background:linear-gradient(90deg,#a9dcb9,#f3c9a0 50%,#a8cfe3);outline:none;margin:34px 0 10px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--accent);box-shadow:0 4px 12px rgba(0,0,0,.15);cursor:grab}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--accent)}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.dots{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--line);transition:.4s}
+.dot.on{background:var(--accent)}
+@media(max-width:800px){.sim-grid{grid-template-columns:1fr}.sim{padding:24px}}
+
+/* lab */
+.lab{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:50px}
+.tool{padding:28px;border-radius:24px;border:1px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;text-align:center;min-height:430px}
+.tool h3{font-size:20px;margin-bottom:4px}
+.tool .hint{font-size:13px;color:var(--muted);margin-bottom:16px}
+.breath{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;margin:14px auto 18px;background:radial-gradient(circle,var(--leaf),var(--mint));transform:scale(.6);transition:transform 4s ease-in-out}
+.breath.in{transform:scale(1.15)}
+.breath.out{transform:scale(.6);transition-duration:6s}
+.breath span{font-size:15px;font-weight:700;color:#1b5e3c}
+.tool input[type=text]{width:100%;margin:6px 0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--text);font-family:inherit;font-size:14px;outline:none;transition:.2s}
+.tool input[type=text]:focus{border-color:var(--green2);background:#fff;box-shadow:0 0 0 4px var(--mint)}
+.tool label{align-self:flex-start;font-size:12px;color:var(--green);margin-top:8px;text-align:left}
+.top3{width:100%;text-align:left}
+.out3{margin-top:14px;width:100%;padding:14px;border-radius:14px;background:var(--soft);font-size:13px;text-align:left;display:none}
+.out3.show{display:block;animation:pop .5s}
+.rescue-ring{position:relative;width:170px;height:170px;margin:6px auto 14px}
+.rescue-ring svg{transform:rotate(-90deg)}
+.rescue-ring .t{position:absolute;inset:0;display:grid;place-items:center;font-size:40px;font-weight:600}
+.step-now{min-height:56px;font-size:15px;margin-bottom:14px}
+.step-now b{color:var(--green)}
+@media(max-width:900px){.lab{grid-template-columns:1fr}}
+
+/* chart */
+.chart{margin-top:50px;border:1px solid var(--line);border-radius:24px;padding:24px;background:#fff;position:relative}
+.chart svg{width:100%;height:auto;display:block}
+.chart .path{stroke-dasharray:1400;stroke-dashoffset:1400}
+.chart.in .path{animation:draw 2.4s ease forwards}
+.tip{position:absolute;pointer-events:none;padding:8px 12px;border-radius:10px;background:var(--text);color:#fff;font-size:12px;opacity:0;transition:.2s;transform:translate(-50%,-130%);white-space:nowrap}
+
+/* tracker */
+.tracker{margin-top:50px;display:grid;grid-template-columns:1.5fr .8fr;gap:24px}
+.tbl{border:1px solid var(--line);border-radius:24px;background:#fff;padding:24px;overflow-x:auto}
+.tbl table{width:100%;border-collapse:collapse;font-size:14px;min-width:460px}
+.tbl th{font-weight:500;color:var(--muted);font-size:12px;padding:6px 4px;text-align:center}
+.tbl td{padding:7px 4px;text-align:center;border-top:1px solid var(--line)}
+.tbl td:first-child{text-align:left;padding-right:10px}
+.tbl tr.grp td{border-top:0;color:var(--green);font-size:11px;letter-spacing:.15em;text-transform:uppercase;padding-top:16px}
+.chk{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--leaf);background:#fff;cursor:pointer;transition:.2s;display:inline-block}
+.chk:hover{background:var(--mint)}
+.chk.on{background:var(--green);border-color:var(--green)}
+.chk.on::after{content:"✓";color:#fff;font-weight:700;display:grid;place-items:center;height:100%;font-size:14px}
+.prog{border:1px solid var(--line);border-radius:24px;background:var(--soft);padding:28px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pring{position:relative;width:180px;height:180px}
+.pring svg{transform:rotate(-90deg)}
+.pring .t{position:absolute;inset:0;display:grid;place-items:center;font-size:40px;font-weight:700;color:var(--green)}
+.msg{margin-top:16px;color:var(--muted);font-size:14px;min-height:44px}
+.quote{margin-top:12px;font-size:13px;color:var(--green)}
+@media(max-width:900px){.tracker{grid-template-columns:1fr}}
+
+/* offer */
+.offer{max-width:600px;margin:50px auto 0;border-radius:30px;background:#fff;border:1px solid var(--leaf);box-shadow:0 20px 60px rgba(43,145,96,.15);padding:44px;text-align:center}
+.price{font-size:72px;font-weight:700;letter-spacing:-.04em;color:var(--text)}
+.price sup{font-size:28px;vertical-align:top;margin-right:2px;color:var(--green)}
+.price s{font-size:22px;color:var(--muted);margin-left:10px;font-weight:400}
+.offer ul{list-style:none;text-align:left;margin:26px auto 30px;max-width:400px}
+.offer li{padding:10px 0 10px 32px;position:relative;border-bottom:1px solid var(--line);font-size:15px}
+.offer li::before{content:"✓";position:absolute;left:4px;color:var(--green);font-weight:700}
+.guarantee{margin-top:16px;font-size:13px;color:var(--muted)}
+
+/* faq */
+.faq{max-width:740px;margin:46px auto 0}
+.q{border:1px solid var(--line);border-radius:18px;background:#fff;margin-bottom:12px;overflow:hidden}
+.q button{width:100%;text-align:left;padding:20px 24px;background:none;border:0;color:var(--text);font-family:inherit;font-size:17px;display:flex;justify-content:space-between;cursor:pointer}
+.q button i{color:var(--green);font-style:normal;transition:.3s;font-size:22px;line-height:1}
+.q .a{max-height:0;overflow:hidden;transition:max-height .4s ease;padding:0 24px;color:var(--muted);font-size:15px}
+.q.open .a{max-height:200px;padding-bottom:20px}
+.q.open button i{transform:rotate(45deg)}
+
+footer{padding:60px 0 120px;text-align:center;color:var(--muted);font-size:13px;background:var(--soft)}
+footer p{max-width:560px;margin:10px auto 0}
+.sticky{position:fixed;bottom:18px;left:50%;transform:translate(-50%,120px);z-index:60;transition:.5s;display:flex;gap:14px;align-items:center;padding:10px 12px 10px 24px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:0 10px 40px rgba(0,0,0,.12);font-size:14px;max-width:calc(100% - 24px)}
+.sticky.show{transform:translate(-50%,0)}
+@media(max-width:560px){.sticky span{display:none}.sticky{padding:8px}}
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--green2);z-index:100;width:0}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(223,243,228,.4)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<nav>
+  <div class="wrap">
+    <a href="#top" class="logo"><i></i>Routine Flow</a>
+    <ul>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#lab">Try it</a></li>
+      <li><a href="#tracker">Tracker</a></li>
+      <li><a href="#offer">Get the guide</a></li>
+    </ul>
+    <a href="#offer" class="btn sm">Get it now</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="tag mono">A 7-DAY RITUAL SYSTEM</div>
+      <h1>You don't need more hours.<br>You need a <span class="grad">better rhythm.</span></h1>
+      <p class="lead">Routine Flow &amp; Mindful Days splits your day into three gentle moments: a <b>morning that gives you direction</b>, an <b>afternoon that protects your energy</b>, and an <b>evening that lets you rest</b>.</p>
+      <div class="cta-row">
+        <a href="#offer" class="btn">Start my new rhythm →</a>
+        <a href="#lab" class="btn ghost">Try a ritual now</a>
+      </div>
+      <small>Takes about 10 minutes to read. No special tools needed.</small>
+    </div>
+    <div class="orbit">
+      <div class="ring"></div><div class="ring r2"></div>
+      <div class="core"><div><b class="mono" id="orbitClock">--:--</b>your day, now</div></div>
+      <div class="node n1">🌅<span>Morning power</span></div>
+      <div class="node n2">☕<span>Afternoon focus</span></div>
+      <div class="node n3">🌙<span>Evening reset</span></div>
+    </div>
+  </div>
+</header>
+
+<section style="padding-bottom:20px">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><b data-count="3">0</b><span>gentle moments per day</span></div>
+      <div class="stat"><b data-count="10">0</b><span>minutes to read it all</span></div>
+      <div class="stat"><b data-count="45">0</b><span>minute calm-start morning</span></div>
+      <div class="stat"><b data-count="7">0</b><span>days to lock in the habit</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="how">
+  <div class="wrap">
+    <div class="center reveal">
+      <div class="eyebrow mono">The system</div>
+      <h2>One day. Three rituals.<br><span class="grad">Zero special tools.</span></h2>
+      <p class="sub">Pick one practice from each chapter, do them for 7 days, then build from there. The order matters more than the hour.</p>
+    </div>
+    <div class="grid3">
+      <div class="card reveal">
+        <div class="ico">🌅</div><h3>Your Morning Power</h3>
+        <p>Decide how your day starts before your phone decides for you.</p>
+        <ul><li><b>6:30</b>Wake up, drink water</li><li><b>7:05</b>Write your Top 3</li><li><b>7:15</b>Screen-free breakfast</li></ul>
+      </div>
+      <div class="card reveal">
+        <div class="ico">☕</div><h3>Beat the Afternoon Slump</h3>
+        <p>That 2 PM fog is normal. Plan for it instead of fighting it.</p>
+        <ul><li><b>1:00</b>10-minute walk</li><li><b>2:00</b>Easiest tasks first</li><li><b>3:00</b>One 25-minute focus sprint</li></ul>
+      </div>
+      <div class="card reveal">
+        <div class="ico">🌙</div><h3>Evening Reset for Better Sleep</h3>
+        <p>Tell your body and mind that the day is done.</p>
+        <ul><li><b>9:00</b>Prep tomorrow</li><li><b>9:30</b>Screens off, lights low</li><li><b>10:15</b>Three lines of gratitude</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="center reveal">
+      <div class="eyebrow mono">Day simulator</div>
+      <h2>Scrub through <span class="grad">your ideal day</span></h2>
+      <p class="sub">Drag the slider to see what the guide has planned for every moment, from wake-up to lights out.</p>
+    </div>
+    <div class="sim reveal">
+      <div><span class="clock mono" id="simClock">6:30</span><span class="phase mono" id="simPhase">MORNING</span></div>
+      <div class="sim-grid">
+        <div class="now">
+          <small class="mono">right now</small>
+          <h4 id="simTitle">Wake up, drink a glass of water</h4>
+          <p id="simWhy">An easy first win.</p>
+          <div class="next mono" id="simNext"></div>
+        </div>
+        <div>
+          <input type="range" id="slider" min="390" max="1350" step="5" value="390" aria-label="Time of day">
+          <div class="ticks mono"><span>6:30 AM</span><span>12:30 PM</span><span>7:30 PM</span><span>10:30 PM</span></div>
+          <div class="dots" id="dots"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="lab">
+  <div class="wrap">
+    <div class="center reveal">
+      <div class="eyebrow mono">Try it now</div>
+      <h2>A taste of the rituals, <span class="grad">right here</span></h2>
+      <p class="sub">Three mini-experiments taken straight from the guide. Takes less than two minutes.</p>
+    </div>
+    <div class="lab">
+      <div class="tool reveal">
+        <h3>🌬️ Slow Breathing</h3><div class="hint">Inhale 4 · exhale 6 · calm before the noise</div>
+        <div class="breath" id="breath"><span id="breathTxt">Ready?</span></div>
+        <div class="mono" style="font-size:13px;color:var(--muted);margin-bottom:14px" id="breathCount">cycles: 0</div>
+        <button class="btn sm" id="breathBtn">Start breathing</button>
+      </div>
+      <div class="tool reveal">
+        <h3>🎯 The Rule of Three</h3><div class="hint">Finish the sentences before you open any app</div>
+        <div class="top3">
+          <label>Today will feel successful if I complete…</label><input type="text" id="t1" placeholder="e.g. the project draft">
+          <label>If I have energy left, I will move forward on…</label><input type="text" id="t2" placeholder="e.g. the gym session">
+          <label>One thing I will do just for me is…</label><input type="text" id="t3" placeholder="e.g. a long evening bath">
+        </div>
+        <button class="btn sm" id="t3btn" style="margin-top:14px">Lock in my Top 3</button>
+        <div class="out3" id="out3"></div>
+      </div>
+      <div class="tool reveal">
+        <h3>⚡ The 60-Second Rescue</h3><div class="hint">For when you feel stuck</div>
+        <div class="rescue-ring">
+          <svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="76" fill="none" stroke="#e2eee6" stroke-width="8"/><circle id="rr" cx="85" cy="85" r="76" fill="none" stroke="url(#g)" stroke-width="8" stroke-linecap="round" stroke-dasharray="478" stroke-dashoffset="478"/><defs><linearGradient id="g"><stop offset="0" stop-color="#58bb86"/><stop offset="1" stop-color="#2b9160"/></linearGradient></defs></svg>
+          <div class="t mono" id="rt">60</div>
+        </div>
+        <div class="step-now" id="rstep">Press start when you feel stuck.</div>
+        <button class="btn sm" id="rbtn">Start rescue</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="center reveal">
+      <div class="eyebrow mono">Energy rhythm</div>
+      <h2>Ride your energy <span class="grad">instead of fighting it</span></h2>
+      <p class="sub">Hover the dots. Match the task to your energy and the afternoon stops being a battle.</p>
+    </div>
+    <div class="chart reveal" id="chart">
+      <svg viewBox="0 0 800 260" id="curveSvg">
+        <defs>
+          <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58bb86" stop-opacity=".28"/><stop offset="1" stop-color="#58bb86" stop-opacity="0"/></linearGradient>
+        </defs>
+        <path d="M30 70 C150 55 230 170 400 190 C560 210 640 90 770 80 L770 235 L30 235Z" fill="url(#fill)"/>
+        <path class="path" d="M30 70 C150 55 230 170 400 190 C560 210 640 90 770 80" fill="none" stroke="#2b9160" stroke-width="4" stroke-linecap="round"/>
+        <line x1="30" y1="235" x2="770" y2="235" stroke="#e2eee6"/>
+        <g class="mono" font-size="12" fill="#5d7066"><text x="30" y="255">12:30</text><text x="385" y="255">2:00</text><text x="740" y="255">3:00</text></g>
+        <g class="pt" data-x="60" data-y="66" data-t="12:30 · Lunch + walk — Sharp: writing, planning, problem-solving"><circle cx="60" cy="66" r="22" fill="transparent"/><circle cx="60" cy="66" r="8" fill="#fff" stroke="#2b9160" stroke-width="3"/></g>
+        <g class="pt" data-x="400" data-y="190" data-t="2:00 · The dip — Drained: filing, tidying, prepping tomorrow"><circle cx="400" cy="190" r="22" fill="transparent"/><circle cx="400" cy="190" r="9" fill="#2b9160"/></g>
+        <g class="pt" data-x="720" data-y="82" data-t="3:00 · Focus sprint — Okay: calls, emails, meetings"><circle cx="720" cy="82" r="22" fill="transparent"/><circle cx="720" cy="82" r="8" fill="#fff" stroke="#2b9160" stroke-width="3"/></g>
+      </svg>
+      <div class="tip mono" id="tip"></div>
+      <p class="mono" style="font-size:11px;color:var(--muted);margin-top:8px">Illustrative curve, not measured data.</p>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="tracker">
+  <div class="wrap">
+    <div class="center reveal">
+      <div class="eyebrow mono">Habit tracker</div>
+      <h2>Aim for progress. <span class="grad">5 out of 7 is a great week.</span></h2>
+      <p class="sub">The guide includes a printable tracker. Here is a live preview, so click some boxes.</p>
+    </div>
+    <div class="tracker reveal">
+      <div class="tbl"><table id="tbl"></table></div>
+      <div class="prog">
+        <div class="pring">
+          <svg width="180" height="180" viewBox="0 0 180 180"><circle cx="90" cy="90" r="80" fill="none" stroke="#dff3e4" stroke-width="10"/><circle id="pr" cx="90" cy="90" r="80" fill="none" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-dasharray="502.6" stroke-dashoffset="502.6" style="transition:stroke-dashoffset .6s"/></svg>
+          <div class="t mono" id="pt">0%</div>
+        </div>
+        <div class="msg" id="pmsg">Tick a habit to begin.</div>
+        <div class="quote mono">Golden rule: never miss twice.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="center reveal">
+      <div class="eyebrow mono">Inside the guide</div>
+      <h2>Everything you need, <span class="grad">nothing you don't</span></h2>
+    </div>
+    <div class="grid3">
+      <div class="card reveal"><div class="ico">🕰️</div><h3>3 time-stamped routines</h3><p>Morning, afternoon and evening timelines, each with the reason why every step works. Shift them to fit your clock.</p></div>
+      <div class="card reveal"><div class="ico">🧠</div><h3>Mindful moments</h3><p>Short grounding exercises, from a three-breath reset to a 5-4-3-2-1 look-around, to bring you back to the present.</p></div>
+      <div class="card reveal"><div class="ico">⏱️</div><h3>The 10-minute version</h3><p>Short on time? A full morning routine in 10 minutes: water, daylight and your Top 3.</p></div>
+      <div class="card reveal"><div class="ico">📓</div><h3>The Brain Dump</h3><p>Three questions that put a racing mind down for the night, so you can close the notebook and rest.</p></div>
+      <div class="card reveal"><div class="ico">🛏️</div><h3>Sleep-friendly room checklist</h3><p>Cool, dark, quiet, phone out of reach and a clear nightstand.</p></div>
+      <div class="card reveal"><div class="ico">📊</div><h3>Printable habit tracker</h3><p>Weekly tracker with mood score and reflection prompts, plus the "never miss twice" rule.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="offer">
+  <div class="wrap">
+    <div class="center reveal">
+      <div class="eyebrow mono">Get started</div>
+      <h2>Ready for a day that <span class="grad">feels like yours?</span></h2>
+      <p class="sub">Read it in 10 minutes. Start tomorrow morning.</p>
+    </div>
+    <div class="offer reveal">
+      <div class="mono" style="color:var(--green);font-size:12px;letter-spacing:.18em">E-BOOK · INSTANT DOWNLOAD</div>
+      <h3 style="font-size:28px;margin:8px 0 14px">Routine Flow &amp; Mindful Days</h3>
+      <div class="price"><sup>$</sup>12<s>$24</s></div>
+      <ul>
+        <li>Morning, Afternoon and Evening routines</li>
+        <li>Rule of Three + 60-second rescue</li>
+        <li>Brain Dump &amp; sleep-friendly room checklist</li>
+        <li>Printable daily habit tracker</li>
+      </ul>
+      <a href="#" class="btn" style="width:100%">Get instant access →</a>
+      <p class="guarantee">Secure checkout · Digital delivery</p>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" style="padding-top:80px">
+  <div class="wrap">
+    <div class="center reveal"><div class="eyebrow mono">FAQ</div><h2>Quick answers</h2></div>
+    <div class="faq reveal">
+      <div class="q"><button>Do I need to wake up at 6:30 AM?<i>+</i></button><div class="a">No. The times assume a 6:30 AM wake-up and 10:30 PM bedtime, but you can shift everything. The order matters more than the hour.</div></div>
+      <div class="q"><button>I only have 10 minutes in the morning.<i>+</i></button><div class="a">Drink water (1 min), get some daylight (4 min) and write your Top 3 (5 min). That is a full morning routine.</div></div>
+      <div class="q"><button>Do I need special apps or tools?<i>+</i></button><div class="a">No. The guide asks for no special tools. A notebook and a pen are plenty.</div></div>
+      <div class="q"><button>How should I start?<i>+</i></button><div class="a">Read it once (about 10 minutes), pick one practice from each chapter, and do those three for 7 days before adding anything else.</div></div>
+      <div class="q"><button>Is this medical advice?<i>+</i></button><div class="a">No. It shares general wellness habits. If sleep problems or exhaustion persist, talk to a healthcare professional.</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo" style="justify-content:center"><i></i>Routine Flow &amp; Mindful Days</div>
+    <p>Your days become your life. Make them feel like yours.</p>
+    <p>This guide shares general wellness habits and is not medical advice.</p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky"><span>Your calmer day starts tomorrow.</span><a href="#offer" class="btn sm">Get the guide</a></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+
+/* scroll progress + sticky */
+addEventListener('scroll',()=>{const h=document.documentElement;$('#progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+ const o=$('#offer').getBoundingClientRect();$('#sticky').classList.toggle('show',scrollY>700&&!(o.top<innerHeight*.6&&o.bottom>0))},{passive:true});
+
+/* reveal + counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach(el=>io.observe(el));
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,t=+el.dataset.count;let n=0;const iv=setInterval(()=>{n++;el.textContent=n;if(n>=t)clearInterval(iv)},Math.max(25,900/t));cio.unobserve(el)}),{threshold:.5});
+$$('[data-count]').forEach(el=>cio.observe(el));
+
+/* orbit clock */
+function tick(){const d=new Date();$('#orbitClock').textContent=d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0')}
+tick();setInterval(tick,10000);
+
+/* day simulator */
+const steps=[
+ [390,'Wake up, drink a glass of water','An easy first win.'],
+ [395,'Open the curtains or step outside','Daylight helps set your body clock.'],
+ [405,'Stretch or walk for 10 minutes','Shakes off stiffness and wakes you up.'],
+ [420,'Breathe slowly for 5 minutes','Creates calm before the noise.'],
+ [425,'Write your Top 3 for the day','Turns a busy day into a clear one.'],
+ [435,'Eat breakfast, screen-free','Gives you fuel and one unhurried moment.'],
+ [750,'Lunch away from your desk','Your mind gets a real break.'],
+ [780,'Walk for 10 minutes','Light movement lifts your energy.'],
+ [810,'Have your last coffee','Caffeine late in the day can disrupt sleep.'],
+ [840,'Do your easiest tasks','Matches the work to your energy.'],
+ [900,'One 25-minute focus sprint','A short finish line is easier to start.'],
+ [925,'Reset for 5 minutes: water, stretch, look outside','Refreshes you for the last stretch.'],
+ [1170,'Finish dinner','Gives you time to digest before bed.'],
+ [1230,'Do a 10-minute home reset','A tidy space feels like a quiet mind.'],
+ [1260,'Prep tomorrow: clothes, bag, Top 3 draft','Fewer decisions in the morning.'],
+ [1290,'Screens off, lights low','Less stimulation makes it easier to get sleepy.'],
+ [1305,'Read, shower or stretch','Creates a cue for rest.'],
+ [1335,'Write three lines of gratitude','Ends the day on what went right.'],
+ [1350,'Lights out','8 hours until your 6:30 wake-up.']
+];
+const col={m:'#2b9160',a:'#d9822b',e:'#3a87ad'},nm={m:'MORNING',a:'AFTERNOON',e:'EVENING'};
+const dots=$('#dots');steps.forEach(()=>{const d=document.createElement('i');d.className='dot';dots.appendChild(d)});
+const fmt=m=>{const h=Math.floor(m/60),mi=m%60,ap=h>=12?'PM':'AM';return ((h+11)%12+1)+':'+String(mi).padStart(2,'0')+' '+ap};
+function sim(){const v=+$('#slider').value;let idx=0;steps.forEach((s,i)=>{if(s[0]<=v)idx=i});
+ const s=steps[idx],n=steps[idx+1];
+ const ph=v<720?'m':v<1080?'a':'e';
+ const gap=(idx===5&&v>=495)||(idx===11&&v>=985);
+ $('#simClock').textContent=fmt(v).replace(' AM','').replace(' PM','');
+ $('#simPhase').textContent=nm[ph];
+ document.documentElement.style.setProperty('--accent',col[ph]);
+ $('#simTitle').textContent=gap?'Your day, your work':s[1];
+ $('#simWhy').textContent=gap?'The guide stays out of the way. Go be productive.':s[2];
+ $('#simNext').textContent=n?'next ▸ '+fmt(n[0])+' · '+n[1]:'end of day ▸ sleep well';
+ $$('.dot').forEach((d,i)=>d.classList.toggle('on',i<=idx));
+}
+$('#slider').addEventListener('input',sim);sim();
+
+/* breathing */
+let bt=null,cycles=0,running=false;
+const br=$('#breath'),bx=$('#breathTxt');
+function cycle(){br.className='breath in';bx.textContent='Inhale… 4';
+ let c=4;const a=setInterval(()=>{c--;if(c>0&&running)bx.textContent='Inhale… '+c},1000);
+ bt=setTimeout(()=>{clearInterval(a);if(!running)return;br.className='breath out';let o=6;bx.textContent='Exhale… 6';
+  const b=setInterval(()=>{o--;if(o>0&&running)bx.textContent='Exhale… '+o},1000);
+  bt=setTimeout(()=>{clearInterval(b);if(!running)return;cycles++;$('#breathCount').textContent='cycles: '+cycles+(cycles>=3?' · nicely done ✓':'');cycle()},6000)},4000)}
+$('#breathBtn').onclick=()=>{running=!running;$('#breathBtn').textContent=running?'Stop':'Start breathing';
+ if(running){cycles=0;cycle()}else{clearTimeout(bt);br.className='breath';bx.textContent='Ready?'}};
+
+/* top 3 */
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+$('#t3btn').onclick=()=>{const v=[1,2,3].map(i=>$('#t'+i).value.trim());const o=$('#out3');
+ if(v.some(x=>!x)){o.innerHTML='Fill all three, it takes less than a minute.'}
+ else o.innerHTML='<b style="color:var(--green)">Your Top 3 is locked ✓</b><br>1. Success: '+esc(v[0])+'<br>2. If energy: '+esc(v[1])+'<br>3. For me: '+esc(v[2])+'<br><i style="color:var(--muted)">“I don’t have to do everything today. I just have to begin.”</i>';
+ o.classList.remove('show');void o.offsetWidth;o.classList.add('show')};
+
+/* rescue */
+let rt=null;
+$('#rbtn').onclick=()=>{
+ if(rt){clearInterval(rt);rt=null;$('#rbtn').textContent='Start rescue';$('#rt').textContent='60';$('#rr').style.strokeDashoffset=478;$('#rstep').textContent='Press start when you feel stuck.';return}
+ let t=60;$('#rbtn').textContent='Reset';
+ const upd=()=>{$('#rt').textContent=t;$('#rr').style.transition='stroke-dashoffset 1s linear';$('#rr').style.strokeDashoffset=478*(t/60);
+  $('#rstep').innerHTML=t>40?'<b>1. Stand up.</b> Roll your shoulders back five times.':t>15?'<b>2. Breathe.</b> Inhale for 4 counts, exhale for 6. Repeat.':t>0?'<b>3. Shrink the task.</b> What can you finish in the next 10 minutes?':'<b>Done ✓</b> Now do only that one thing.'};
+ $('#rr').style.strokeDashoffset=478;upd();
+ rt=setInterval(()=>{t--;upd();if(t<=0){clearInterval(rt);rt=null;$('#rbtn').textContent='Again'}},1000)};
+
+/* chart */
+const chart=$('#chart');
+new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){chart.classList.add('in');o.disconnect()}}),{threshold:.3}).observe(chart);
+const tip=$('#tip'),svg=$('#curveSvg');
+$$('.pt').forEach(g=>{g.style.cursor='pointer';
+ const show=()=>{const r=svg.getBoundingClientRect(),cr=chart.getBoundingClientRect(),k=r.width/800;
+  tip.textContent=g.dataset.t;tip.style.left=(r.left-cr.left+(+g.dataset.x)*k)+'px';tip.style.top=(r.top-cr.top+(+g.dataset.y)*k)+'px';tip.style.opacity=1};
+ g.addEventListener('mouseenter',show);g.addEventListener('click',show);g.addEventListener('mouseleave',()=>tip.style.opacity=0)});
+
+/* tracker */
+const habits=[['Morning',['Water + daylight','Move 10 min','Write my Top 3']],['Afternoon',['Real lunch break','25-min focus sprint']],['Evening',['Prep tomorrow','Screens off by 9:30','3 lines of gratitude']]];
+const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+let h='<tr><th></th>'+days.map(d=>'<th>'+d+'</th>').join('')+'</tr>';
+habits.forEach(g=>{h+='<tr class="grp"><td colspan="8">'+g[0]+'</td></tr>';g[1].forEach(x=>{h+='<tr><td>'+x+'</td>'+days.map(()=>'<td><span class="chk" role="checkbox" tabindex="0"></span></td>').join('')+'</tr>'})});
+$('#tbl').innerHTML=h;
+const total=8*7;
+function prog(){const n=$$('.chk.on').length,p=Math.round(n/total*100);
+ $('#pt').textContent=p+'%';$('#pr').style.strokeDashoffset=502.6*(1-n/total);
+ $('#pmsg').textContent=n===0?'Tick a habit to begin.':p<40?'Every tick counts. Keep going.':p<70?'Solid rhythm building.':p<100?'You are flowing.':'Perfect week. Remember: aim for progress, not perfection.'}
+$$('.chk').forEach(c=>{const t=()=>{c.classList.toggle('on');prog()};c.onclick=t;c.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();t()}}});
+
+/* faq */
+$$('.q button').forEach(b=>b.onclick=()=>{const q=b.parentElement,o=q.classList.contains('open');$$('.q').forEach(x=>x.classList.remove('open'));if(!o)q.classList.add('open')});
+})();
+</script>
+</body>
+</html>
